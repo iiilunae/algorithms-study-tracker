@@ -3,433 +3,306 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خطة مذاكرة Algorithms — د. سيد &amp; د. عمرو</title>
+  <title>Algorithms — Study Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' fill='%23e5e7eb' text-anchor='middle'%3E%CE%98%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #0b0e14;
-      --bg-soft: #111622;
-      --card: #151b28;
-      --card-hover: #1a2232;
-      --border: #253047;
-      --text: #eef2f9;
-      --muted: #8f9bb3;
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.14);
-      --accent-hover: #818cf8;
-      --teal: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.14);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.12);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.12);
-      --yt: #ff4444;
-      --yt-soft: rgba(255, 68, 68, 0.12);
-      --drive: #34a853;
-      --drive-soft: rgba(52, 168, 83, 0.13);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg: #0c0e11;
+      --surface: #13161b;
+      --surface-2: #181c22;
+      --border: #232830;
+      --border-strong: #323944;
+      --text: #e6e8ec;
+      --text-secondary: #9aa1ad;
+      --muted: #6c7380;
+      --ink: #f3f4f6;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.1);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.1);
+      --warn: #d99a26;
+      --warn-soft: rgba(217, 154, 38, 0.09);
+      --danger: #e05252;
+      --danger-soft: rgba(224, 82, 82, 0.1);
+      --radius: 10px;
+      --radius-sm: 6px;
     }
 
     [data-theme="light"] {
-      --bg: #f4f6fb;
-      --bg-soft: #ffffff;
-      --card: #ffffff;
-      --card-hover: #f8faff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #4f46e5;
-      --accent-soft: rgba(79, 70, 229, 0.1);
-      --accent-hover: #4338ca;
-      --teal: #0d9488;
-      --teal-soft: rgba(13, 148, 136, 0.1);
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.1);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.1);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.08);
-      --yt: #dc2626;
-      --yt-soft: rgba(220, 38, 38, 0.08);
-      --drive: #15803d;
-      --drive-soft: rgba(21, 128, 61, 0.09);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --bg: #f8f8f7;
+      --surface: #ffffff;
+      --surface-2: #f3f3f1;
+      --border: #e5e5e0;
+      --border-strong: #d0d0c9;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --muted: #71717a;
+      --ink: #09090b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.08);
+      --warn: #a16207;
+      --warn-soft: rgba(161, 98, 7, 0.08);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.07);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(900px 420px at 85% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
-        radial-gradient(700px 360px at 10% 0%, rgba(20, 184, 166, 0.11), transparent 55%),
-        var(--bg);
+      font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 36px 20px 80px;
     }
 
-    /* Header */
-    .header {
+    /* Top Navigation */
+    .topbar {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
       flex-wrap: wrap;
     }
 
-    .title-group .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-hover);
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .title-group h1 {
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .title-group p {
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-top: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .header-actions {
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .icon-btn {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 12px;
+      height: 32px;
+      padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--text-secondary);
+      text-decoration: none;
       font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      white-space: nowrap;
     }
 
-    .icon-btn:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-2);
     }
 
-    .icon-btn:active {
-      transform: scale(0.97);
+    .nav-btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
     }
 
-    .icon-btn.danger:hover {
+    .nav-btn.primary:hover {
+      opacity: 0.88;
+    }
+
+    .nav-btn.danger:hover {
       border-color: var(--danger);
       color: var(--danger);
-      background: var(--danger-soft);
     }
 
-    /* Part Switcher Tabs */
-    .part-switcher {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+    .lang-toggle {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Intro line */
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* Reset Confirm Bar */
+    .confirm-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
       margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      font-size: 0.84rem;
+      flex-wrap: wrap;
+    }
+
+    .confirm-bar.show { display: flex; }
+
+    .confirm-btns { display: flex; gap: 6px; }
+
+    /* Part Switcher — Underline Tabs */
+    .part-switcher {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      overflow-x: auto;
     }
 
     .part-btn {
-      display: flex;
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+      gap: 8px;
+      padding: 10px 2px 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: right;
+      white-space: nowrap;
+      transition: color 0.15s;
     }
 
-    .part-btn:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-    }
+    .part-btn:hover { color: var(--text); }
 
     .part-btn.active {
-      border-color: var(--accent);
-      background: linear-gradient(135deg, var(--accent-soft), var(--card));
-      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.25);
-    }
-
-    .part-btn.active[data-part="amr"] {
-      border-color: var(--teal);
-      background: linear-gradient(135deg, var(--teal-soft), var(--card));
-      box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.25);
-    }
-
-    .part-btn.active[data-part="bank"] {
-      border-color: var(--warn);
-      background: linear-gradient(135deg, var(--warn-soft), var(--card));
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
-    }
-
-    .part-btn .part-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .part-btn .part-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
+      color: var(--ink);
       font-weight: 600;
     }
 
-    .part-btn .part-pct {
-      font-family: "Inter", sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
+    .part-btn.active::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .part-pct {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
       color: var(--muted);
       direction: ltr;
     }
 
-    .part-btn.active .part-pct {
-      color: var(--accent-hover);
-      border-color: rgba(99, 102, 241, 0.4);
-    }
+    .part-btn.active .part-pct { color: var(--text-secondary); }
 
-    .part-btn.active[data-part="amr"] .part-pct {
-      color: var(--teal);
-      border-color: rgba(20, 184, 166, 0.4);
-    }
-
-    .part-btn.active[data-part="bank"] .part-pct {
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-
-    /* Progress Dashboard */
-    .dashboard {
-      background: var(--card);
+    /* Progress Summary Strip */
+    .summary {
+      display: grid;
+      grid-template-columns: 1.8fr repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
     }
 
-    .progress-top {
+    .summary-cell {
+      background: var(--surface);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .summary-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .summary-row {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .progress-label {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .progress-stats {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .progress-percent {
-      font-family: "Inter", sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--accent-hover);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--teal), var(--success));
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .mini-stat {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .mini-stat .label {
-      font-size: 0.82rem;
+    .summary-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      direction: ltr;
+    }
+
+    .summary-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
       color: var(--muted);
-      font-weight: 600;
-    }
-
-    .mini-stat .val {
-      font-family: "Inter", sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
       direction: ltr;
     }
 
-    .done-banner {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--success-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--success);
-      font-weight: 700;
-      text-align: center;
-      font-size: 0.95rem;
+    .bar-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
     }
 
-    .done-banner.show {
-      display: block;
-    }
-
-    /* Callout Banners */
-    .callout {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-
-    .callout-info {
-      background: var(--teal-soft);
-      border: 1px solid rgba(20, 184, 166, 0.35);
-      color: var(--text);
-    }
-
-    .callout-danger {
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: var(--text);
-    }
-
-    .callout strong {
-      font-weight: 800;
-    }
-
-    .callout-ltr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-family: "Inter", "Cairo", sans-serif;
-    }
-
-    /* Part Header Divider (when viewing All) */
-    .part-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 26px 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .part-heading:first-child {
-      margin-top: 0;
-    }
-
-    .part-heading h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .part-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .part-pill.sayed {
-      background: var(--accent-soft);
-      color: var(--accent-hover);
-    }
-
-    .part-pill.amr {
-      background: var(--teal-soft);
-      color: var(--teal);
-    }
-
-    .part-pill.bank {
-      background: var(--warn-soft);
-      color: var(--warn);
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.25s ease;
     }
 
     /* Controls */
@@ -438,17 +311,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
     .filter-tabs {
-      display: flex;
-      background: var(--card);
+      display: inline-flex;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 4px;
-      gap: 4px;
+      padding: 2px;
+      background: var(--surface);
+      gap: 2px;
     }
 
     .filter-tab {
@@ -456,118 +329,135 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 7px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 4px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
     }
 
     .filter-tab.active {
-      background: var(--accent);
-      color: #fff;
+      background: var(--surface-2);
+      color: var(--ink);
     }
 
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 210px;
-      max-width: 320px;
-    }
-
-    .search-box input {
-      width: 100%;
-      height: 38px;
-      padding: 0 36px 0 12px;
+    .search-input {
+      height: 32px;
+      width: 220px;
+      max-width: 100%;
+      padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
+    .search-input:focus { border-color: var(--border-strong); }
+
+    /* Part Heading (All view) */
+    .part-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
-    .search-box svg {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
+    .part-heading:first-child { margin-top: 0; }
+
+    .part-heading h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .part-heading span {
+      font-size: 0.78rem;
       color: var(--muted);
-      pointer-events: none;
     }
 
-    /* Section */
-    .section {
-      margin-bottom: 22px;
+    /* Callouts */
+    .callout {
+      border-inline-start: 2px solid var(--border-strong);
+      padding: 8px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
+
+    html[dir="ltr"] .callout {
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .callout.danger {
+      border-inline-start-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--text);
+    }
+
+    .callout.warn {
+      border-inline-start-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--text);
+    }
+
+    /* Sections & Rows */
+    .section { margin-bottom: 24px; }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 4px;
-      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 2px;
     }
 
     .section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
     }
 
     .section-count {
-      font-family: "Inter", sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
       color: var(--muted);
       direction: ltr;
     }
 
-    .topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Topic Card */
-    .topic-card {
-      background: var(--card);
+    .item-list {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+      background: var(--surface);
+      overflow: hidden;
     }
 
-    .topic-card:hover {
-      border-color: rgba(99, 102, 241, 0.5);
-      background: var(--card-hover);
+    .item-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
     }
 
-    .topic-card.important {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(135deg, var(--warn-soft), var(--card) 55%);
+    .item-row:last-child { border-bottom: none; }
+    .item-row:hover { background: var(--surface-2); }
+    .item-row.important { box-shadow: inset 3px 0 0 var(--warn); }
+    html[dir="rtl"] .item-row.important { box-shadow: inset -3px 0 0 var(--warn); }
+    .item-row.completed .item-name {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--border-strong);
     }
 
-    .topic-card.completed {
-      border-color: rgba(16, 185, 129, 0.45);
-      opacity: 0.88;
-    }
-
-    .topic-main {
+    .item-main {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -575,7 +465,7 @@
       flex-wrap: wrap;
     }
 
-    .topic-left {
+    .item-left {
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -583,126 +473,100 @@
       min-width: 240px;
     }
 
-    /* Custom Checkbox */
+    /* Crisp Checkbox */
     .check-wrap {
       position: relative;
       display: inline-flex;
-      align-items: center;
       cursor: pointer;
-      user-select: none;
-      margin-top: 2px;
-    }
-
-    .check-wrap input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .check-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid var(--border);
-      background: var(--bg-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s ease;
+      margin-top: 3px;
       flex-shrink: 0;
     }
 
-    .check-wrap:hover .check-box {
-      border-color: var(--accent);
+    .check-wrap input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+    .check-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, border-color 0.12s;
     }
 
     .check-wrap input:checked + .check-box {
-      background: var(--success);
-      border-color: var(--success);
+      background: var(--ok);
+      border-color: var(--ok);
     }
 
     .check-box svg {
-      width: 14px;
-      height: 14px;
+      width: 11px;
+      height: 11px;
       stroke: #fff;
-      stroke-width: 3;
+      stroke-width: 2.8;
       fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transform: scale(0);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0;
+      transition: opacity 0.12s;
     }
 
-    .check-wrap input:checked + .check-box svg {
-      transform: scale(1);
-    }
+    .check-wrap input:checked + .check-box svg { opacity: 1; }
 
-    .topic-info {
-      flex: 1;
-    }
+    .item-info { flex: 1; }
 
-    .topic-title-row {
+    .item-title-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .topic-name {
-      font-size: 1rem;
-      font-weight: 700;
+    .item-name {
+      font-size: 0.92rem;
+      font-weight: 500;
       color: var(--text);
-      transition: color 0.2s;
     }
 
-    .topic-name.ltr {
-      font-family: "Inter", "Cairo", sans-serif;
+    .item-name.ltr {
+      font-family: "Inter", sans-serif;
       direction: ltr;
       unicode-bidi: isolate;
     }
 
-    .topic-card.completed .topic-name {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
     .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid transparent;
       white-space: nowrap;
     }
 
-    .tag-important {
-      background: var(--warn-soft);
+    .tag-warn {
       color: var(--warn);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--warn-soft);
+      border-color: rgba(217, 154, 38, 0.28);
     }
 
-    .tag-alt {
-      background: var(--accent-soft);
-      color: var(--accent-hover);
+    .tag-muted {
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border-color: var(--border);
     }
 
-    .topic-note-text {
-      font-size: 0.83rem;
+    .item-note {
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.55;
-    }
-
-    .topic-card.important .topic-note-text {
-      color: var(--text);
-      opacity: 0.88;
+      margin-top: 3px;
+      line-height: 1.5;
     }
 
     .sub-checks {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
@@ -710,40 +574,25 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
+      font-size: 0.76rem;
       color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
       cursor: pointer;
       user-select: none;
-      transition: all 0.16s ease;
-    }
-
-    .sub-pill:hover {
-      border-color: var(--accent);
-      color: var(--text);
     }
 
     .sub-pill input {
-      accent-color: var(--success);
-      width: 14px;
-      height: 14px;
+      accent-color: var(--ok);
+      width: 13px;
+      height: 13px;
       cursor: pointer;
     }
 
-    .sub-pill.checked {
-      background: var(--success-soft);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: var(--success);
-    }
+    .sub-pill.checked { color: var(--ok); }
 
-    .topic-actions {
+    .item-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
@@ -751,629 +600,515 @@
     .link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 700;
-      transition: all 0.18s ease;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: border-color 0.15s, color 0.15s;
       white-space: nowrap;
     }
 
-    .link-btn.yt {
-      background: var(--yt-soft);
-      border: 1px solid rgba(255, 68, 68, 0.28);
-      color: var(--yt);
-    }
-
-    .link-btn.yt:hover {
-      background: var(--yt);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .link-btn.drive {
-      background: var(--drive-soft);
-      border: 1px solid rgba(52, 168, 83, 0.32);
-      color: var(--drive);
-    }
-
-    .link-btn.drive:hover {
-      background: var(--drive);
-      color: #fff;
-      transform: translateY(-1px);
+    .link-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
     }
 
     .link-btn.quiz {
-      background: var(--accent-soft);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: var(--accent-hover);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: var(--accent);
     }
 
     .link-btn.quiz:hover {
-      background: var(--accent);
-      color: #fff;
-      transform: translateY(-1px);
+      background: var(--accent-soft);
     }
 
     .note-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
+      font-size: 0.75rem;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .note-btn:hover,
-    .note-btn.has-note {
-      border-color: var(--accent);
-      color: var(--accent-hover);
-    }
+    .note-btn:hover, .note-btn.has-note { color: var(--ink); border-color: var(--border); }
 
-    /* Personal note drawer */
     .note-area {
       display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
-    .note-area.open {
-      display: block;
-    }
+    .note-area.open { display: block; }
 
     .note-area textarea {
       width: 100%;
-      min-height: 68px;
+      min-height: 62px;
       resize: vertical;
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--bg-soft);
+      background: var(--bg);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       outline: none;
     }
 
-    .note-area textarea:focus {
-      border-color: var(--accent);
-    }
+    .note-area textarea:focus { border-color: var(--border-strong); }
 
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
       color: var(--muted);
-      background: var(--card);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
+      font-size: 0.88rem;
     }
 
-    .footer-note {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 32px;
-    }
-
-    /* Inline confirm bar */
-    .confirm-bar {
+    .done-banner {
       display: none;
-      align-items: center;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .done-banner.show { display: block; }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
       justify-content: space-between;
       gap: 12px;
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      color: var(--muted);
       flex-wrap: wrap;
     }
 
-    .confirm-bar.show {
-      display: flex;
-    }
-
-    .confirm-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-sm {
-      padding: 5px 12px;
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-ghost {
-      background: var(--card);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    @media (max-width: 900px) {
-      .part-switcher {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     @media (max-width: 720px) {
-      .part-switcher {
-        grid-template-columns: 1fr;
-      }
-
-      .mini-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .topic-actions {
-        width: 100%;
-        justify-content: flex-end;
-      }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .item-actions { width: 100%; justify-content: flex-start; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="title-group">
-        <span class="badge">📚 Algorithms Study Tracker</span>
-        <h1>متابعة مذاكرة الالجورزم</h1>
-        <p>جزء د. سيد (فيديو + الكتاب) &nbsp;•&nbsp; جزء د. عمرو (فيديو للتوضيح + السلايدات).</p>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CS · Algorithms</span>
+        <h1 id="pageTitle">خطة المذاكرة</h1>
       </div>
-      <div class="header-actions">
-        <a class="icon-btn" href="quiz.html?set=guide" style="text-decoration:none;border-color:rgba(245,158,11,0.45);color:var(--warn);">
-          <span>🧠</span>
-          <span>دليل طرق الحل</span>
-        </a>
-        <a class="icon-btn" href="quiz.html" style="text-decoration:none;border-color:rgba(99,102,241,0.45);color:var(--accent-hover);">
-          <span>📝</span>
-          <span>بنك الأسئلة (244)</span>
-        </a>
-        <button class="icon-btn" id="themeToggle" title="تغيير المظهر">
-          <span id="themeIcon">☀️</span>
-          <span id="themeText">فاتح</span>
-        </button>
-        <button class="icon-btn danger" id="resetBtn" title="إعادة ضبط التقدم">
-          <span>↺</span>
-          <span>إعادة ضبط</span>
-        </button>
+      <div class="nav-actions">
+        <a class="nav-btn" href="quiz.html?set=guide" id="navGuide">دليل الحل</a>
+        <a class="nav-btn primary" href="quiz.html" id="navQuiz">بنك الأسئلة (244)</a>
+        <button class="nav-btn lang-toggle" id="langToggle" title="Switch language">EN</button>
+        <button class="nav-btn" id="themeToggle">فاتح</button>
+        <button class="nav-btn danger" id="resetBtn">إعادة ضبط</button>
       </div>
     </header>
 
-    <!-- Inline Reset Confirm -->
+    <p class="subtitle" id="pageSubtitle">
+      تقدمك وملاحظاتك وإجاباتك بتتحفظ تلقائياً في متصفحك بشكل مستقل لكل مستخدم.
+    </p>
+
     <div class="confirm-bar" id="confirmReset">
-      <span>متأكد إنك عايز تمسح كل العلامات وتبدأ من الأول؟</span>
+      <span id="resetConfirmText">متأكد إنك عايز تمسح كل العلامات وتبدأ من الأول؟</span>
       <div class="confirm-btns">
-        <button class="btn-sm btn-danger" id="confirmResetYes">أيوه، امسح</button>
-        <button class="btn-sm btn-ghost" id="confirmResetNo">إلغاء</button>
+        <button class="nav-btn danger" id="confirmResetYes">مسح</button>
+        <button class="nav-btn" id="confirmResetNo">إلغاء</button>
       </div>
     </div>
 
-    <!-- Part Switcher -->
-    <div class="part-switcher" role="tablist">
-      <button class="part-btn active" data-part="all">
-        <div class="part-meta">
-          <span>📚 الكل</span>
-          <span class="part-sub">الشرح + بنك الأسئلة</span>
-        </div>
-        <span class="part-pct" id="pctAll">0%</span>
-      </button>
-      <button class="part-btn" data-part="sayed">
-        <div class="part-meta">
-          <span>📘 جزء د. سيد</span>
-          <span class="part-sub">13 توبيك + 4 ملفات</span>
-        </div>
-        <span class="part-pct" id="pctSayed">0%</span>
-      </button>
-      <button class="part-btn" data-part="amr">
-        <div class="part-meta">
-          <span>📗 جزء د. عمرو</span>
-          <span class="part-sub">9 توبيك + 3 ملفات</span>
-        </div>
-        <span class="part-pct" id="pctAmr">0%</span>
-      </button>
-      <button class="part-btn" data-part="bank">
-        <div class="part-meta">
-          <span>📝 بنك الأسئلة</span>
-          <span class="part-sub">244 سؤال (PDF)</span>
-        </div>
-        <span class="part-pct" id="pctBank">0%</span>
-      </button>
-    </div>
+    <div class="part-switcher" role="tablist" id="partSwitcher"></div>
 
-    <!-- Progress Dashboard -->
-    <section class="dashboard">
-      <div class="progress-top">
-        <span class="progress-label" id="progressLabel">نسبة الإنجاز الكلية</span>
-        <div class="progress-stats">
-          <span id="overallFraction" style="direction:ltr;">0 / 0</span>
-          <span class="progress-percent" id="overallPercent">0%</span>
+    <section class="summary">
+      <div class="summary-cell">
+        <span class="summary-label" id="progressLabel">الإنجاز الكلي</span>
+        <div class="summary-row">
+          <span class="summary-num" id="overallPercent">0%</span>
+          <span class="summary-sub" id="overallFraction">0 / 0</span>
         </div>
+        <div class="bar-track"><div class="bar-fill" id="overallBar"></div></div>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="overallBar"></div>
+      <div class="summary-cell">
+        <span class="summary-label" id="statVideoLabel">فيديوهات / حل</span>
+        <span class="summary-num" id="statVideos">0 / 0</span>
       </div>
-      <div class="mini-stats">
-        <div class="mini-stat">
-          <span class="label" id="statVideoLabel">🎥 فيديوهات / شرح</span>
-          <span class="val" id="statVideos">0 / 0</span>
-        </div>
-        <div class="mini-stat">
-          <span class="label" id="statReadLabel">📖 قراءة الكتاب / السلايدات</span>
-          <span class="val" id="statBook">0 / 0</span>
-        </div>
-        <div class="mini-stat">
-          <span class="label">📝 ملفات وحل</span>
-          <span class="val" id="statFiles">0 / 0</span>
-        </div>
+      <div class="summary-cell">
+        <span class="summary-label" id="statReadLabel">الكتاب / السلايدات</span>
+        <span class="summary-num" id="statBook">0 / 0</span>
       </div>
-      <div class="done-banner" id="doneBanner">
-        عاش يا بطل! خلّصت الجزء ده كله 💯 بالتوفيق في الامتحان!
+      <div class="summary-cell">
+        <span class="summary-label" id="statFilesLabel">ملفات ومراجعات</span>
+        <span class="summary-num" id="statFiles">0 / 0</span>
       </div>
     </section>
 
-    <!-- Filters & Search -->
+    <div class="done-banner" id="doneBanner"></div>
+
     <div class="controls">
       <div class="filter-tabs" role="tablist">
-        <button class="filter-tab active" data-filter="all">الكل</button>
-        <button class="filter-tab" data-filter="pending">لسه مخلصش</button>
-        <button class="filter-tab" data-filter="done">المكتمل</button>
+        <button class="filter-tab active" data-filter="all" id="fltAll">الكل</button>
+        <button class="filter-tab" data-filter="pending" id="fltPending">غير مكتمل</button>
+        <button class="filter-tab" data-filter="done" id="fltDone">مكتمل</button>
       </div>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="دوّر على توبيك أو محاضرة..." />
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="بحث..." />
     </div>
 
-    <!-- Dynamic Sections -->
     <main id="app"></main>
 
-    <p class="footer-note">تقدمك وملاحظاتك بتتحفظ تلقائياً في المتصفح (localStorage).</p>
+    <footer class="footer">
+      <span id="footerLeft">الحفظ تلقائي عبر localStorage داخل المتصفح فقط.</span>
+      <span dir="ltr" style="font-family:'JetBrains Mono',monospace;">Algorithms · 2026</span>
+    </footer>
   </div>
 
   <script>
+    console.log("%cمش بلمح هنا يسطا كمل مذاكرتك احسنلك", "font-size:16px;font-weight:700;color:#d99a26;padding:6px 0;");
+
     const STORAGE_KEY = "dr_sayed_algo_tracker_v1";
     const THEME_KEY = "dr_sayed_algo_theme_v1";
+    const LANG_KEY = "algo_lang_v1";
+
+    const UI = {
+      ar: {
+        title: "خطة المذاكرة",
+        subtitle: "تقدمك وملاحظاتك وإجاباتك بتتحفظ تلقائياً في متصفحك بشكل مستقل لكل مستخدم.",
+        navGuide: "دليل الحل",
+        navQuiz: "بنك الأسئلة (244)",
+        langBtn: "EN",
+        light: "فاتح",
+        dark: "داكن",
+        reset: "إعادة ضبط",
+        resetConfirm: "متأكد إنك عايز تمسح كل العلامات وتبدأ من الأول؟",
+        resetYes: "مسح",
+        resetNo: "إلغاء",
+        all: "الكل",
+        pending: "غير مكتمل",
+        done: "مكتمل",
+        search: "بحث...",
+        note: "ملاحظة",
+        notePh: "اكتب ملاحظاتك أو الأسئلة الصعبة هنا...",
+        empty: "لا توجد عناصر مطابقة للفلتر أو البحث الحالي.",
+        footerLeft: "الحفظ تلقائي عبر localStorage داخل المتصفح فقط.",
+        partAll: "الكل",
+        partSayed: "د. سيد",
+        partAmr: "د. عمرو",
+        partBank: "بنك الأسئلة",
+        progressAll: "الإنجاز الكلي",
+        progressSayed: "إنجاز جزء د. سيد",
+        progressAmr: "إنجاز جزء د. عمرو",
+        progressBank: "إنجاز بنك الأسئلة",
+        statVideoAll: "فيديوهات / حل",
+        statVideoStudy: "فيديو / شرح",
+        statVideoBank: "حل الأسئلة",
+        statReadAll: "الكتاب / السلايدات",
+        statReadSayed: "قراءة الكتاب",
+        statReadAmr: "قراءة السلايدات",
+        statReadBank: "مراجعة الحل",
+        statFiles: "ملفات ومراجعات",
+        doneAll: "تم إنهاء الخطة وبنك الأسئلة بالكامل.",
+        donePart: (name) => `تم إنهاء ${name} بالكامل.`,
+        openQuestions: "فتح الأسئلة",
+        openTable: "فتح الجدول",
+        openKey: "مفتاح الإجابات",
+        openGuide: "فتح الدليل",
+        youtube: "يوتيوب",
+        abdulBari: "عبد الباري"
+      },
+      en: {
+        title: "Study Tracker",
+        subtitle: "Your checkboxes, notes, and quiz answers are saved locally in your own browser.",
+        navGuide: "Guide",
+        navQuiz: "Question Bank (244)",
+        langBtn: "AR",
+        light: "Light",
+        dark: "Dark",
+        reset: "Reset",
+        resetConfirm: "Clear all progress and start over?",
+        resetYes: "Clear",
+        resetNo: "Cancel",
+        all: "All",
+        pending: "Pending",
+        done: "Completed",
+        search: "Search topics...",
+        note: "Note",
+        notePh: "Write personal notes or tricky points here...",
+        empty: "No items match the current filter or search.",
+        footerLeft: "Saved automatically per visitor via browser localStorage.",
+        partAll: "All",
+        partSayed: "Dr. Elsayed",
+        partAmr: "Dr. Amr",
+        partBank: "Question Bank",
+        progressAll: "Overall Progress",
+        progressSayed: "Dr. Elsayed Progress",
+        progressAmr: "Dr. Amr Progress",
+        progressBank: "Question Bank Progress",
+        statVideoAll: "Videos / Solved",
+        statVideoStudy: "Video / Lecture",
+        statVideoBank: "Solved",
+        statReadAll: "Book / Slides",
+        statReadSayed: "Book Reading",
+        statReadAmr: "Slides Reading",
+        statReadBank: "Reviewed",
+        statFiles: "Files & Practice",
+        doneAll: "All study topics and questions are completed.",
+        donePart: (name) => `${name} is complete.`,
+        openQuestions: "Open Quiz",
+        openTable: "Open Table",
+        openKey: "Answer Key",
+        openGuide: "Open Guide",
+        youtube: "YouTube",
+        abdulBari: "Abdul Bari"
+      }
+    };
 
     const PARTS = [
       {
         id: "sayed",
-        title: "جزء د. سيد",
-        pill: "الكتاب + الكويزات + ملفات المعيد",
-        readLabel: "قراءة الكتاب",
+        title: { ar: "جزء د. سيد", en: "Dr. Elsayed" },
+        pill: { ar: "الكتاب + الكويزات + ملفات المعيد", en: "Textbook + Quizzes + TA Files" },
+        firstLabel: { ar: "فيديو / شرح", en: "Video" },
+        readLabel: { ar: "قراءة الكتاب", en: "Textbook" },
         callout: {
           type: "info",
-          html: "📌 <strong>طريقة المذاكرة:</strong> نشوف الفيديو لو مش فاهمين التوبيك، وبعدين نرجع نقرأ الجزئية بتاعته من كتاب د. سيد، ونحل ملفات المعيد والكويزات وملف المقالي."
+          text: {
+            ar: "الطريقة: نشوف الفيديو للتوبيك اللي مش فاهمينه، وبعدين نقرأ جزئيته من الكتاب، ونحل ملفات المعيد والكويزات وملف المقالي.",
+            en: "Method: watch the video if needed, read the matching section from the textbook, then solve TA files, quizzes, and essay sheet."
+          }
         },
         sections: [
           {
             id: "sayed-practice",
-            title: "التجهيز والملفات والحل",
-            icon: "🗂️",
+            title: { ar: "الملفات والحل", en: "Files & Practice" },
             type: "file",
             items: [
               {
                 id: "drive-download",
-                name: "تنزيل ملفات الدرايف (كتاب د. سيد + الكويزات + ملفات المعيد)",
-                ltr: false,
-                note: "الأساس اللي هنذاكر ونحل منه"
+                name: { ar: "تنزيل ملفات الدرايف (كتاب د. سيد + الكويزات + ملفات المعيد)", en: "Download Drive files (textbook, quizzes, TA sheets)" },
+                note: { ar: "الأساس اللي هنذاكر ونحل منه", en: "Primary study and problem source" }
               },
               {
                 id: "ta-files",
-                name: "حل ملفات المعيد (أسئلة امتحانات قديمة د. سيد كان عاملها)",
-                ltr: false
+                name: { ar: "حل ملفات المعيد (أسئلة امتحانات قديمة)", en: "Solve TA files (past exam questions)" }
               },
               {
                 id: "doctor-quizzes",
-                name: "حل ملفات كويزات د. سيد",
-                ltr: false
+                name: { ar: "حل ملفات كويزات د. سيد", en: "Solve Dr. Elsayed's quiz sheets" }
               },
               {
                 id: "essay-file",
-                name: "حل ملف المقالي",
-                ltr: false,
+                name: { ar: "حل ملف المقالي", en: "Solve the essay questions file" },
                 important: true,
-                badge: "مهم"
+                badge: { ar: "مهم", en: "Important" }
               }
             ]
           },
           {
             id: "sorting",
-            title: "Sorting Algorithms",
-            icon: "🔢",
+            title: { ar: "Sorting Algorithms", en: "Sorting Algorithms" },
             type: "topic",
             items: [
-              {
-                id: "bubble-sort",
-                name: "Bubble Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/pIEGHDZHOCk?si=68fcVd0i3UuQ3Q_D" }]
-              },
-              {
-                id: "insertion-sort",
-                name: "Insertion Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/JecAk1FAOck?si=xsDhWv0Ac8aZCjYl" }]
-              },
-              {
-                id: "selection-sort",
-                name: "Selection Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/EnodMqJuQEo?si=uw2vLH97_YTbhIBd" }]
-              },
-              {
-                id: "merge-sort",
-                name: "Merge Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/3P43wofKYOM?si=e48TRf3AJsPUMHWV" }]
-              },
-              {
-                id: "quick-sort",
-                name: "Quick Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/lOB2TIwBiX8?si=bM4joW1n1FfJe4ow" }]
-              }
+              { id: "bubble-sort", name: "Bubble Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/pIEGHDZHOCk?si=68fcVd0i3UuQ3Q_D" }] },
+              { id: "insertion-sort", name: "Insertion Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/JecAk1FAOck?si=xsDhWv0Ac8aZCjYl" }] },
+              { id: "selection-sort", name: "Selection Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/EnodMqJuQEo?si=uw2vLH97_YTbhIBd" }] },
+              { id: "merge-sort", name: "Merge Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/3P43wofKYOM?si=e48TRf3AJsPUMHWV" }] },
+              { id: "quick-sort", name: "Quick Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/lOB2TIwBiX8?si=bM4joW1n1FfJe4ow" }] }
             ]
           },
           {
             id: "searching-selection",
-            title: "Searching & Selection",
-            icon: "🎯",
+            title: { ar: "Searching & Selection", en: "Searching & Selection" },
             type: "topic",
             items: [
-              {
-                id: "binary-search",
-                name: "Binary Search",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/qxhfkoDGGZc?si=tonwfiac7ZutaZEO" }]
-              },
+              { id: "binary-search", name: "Binary Search", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/qxhfkoDGGZc?si=tonwfiac7ZutaZEO" }] },
               {
                 id: "quick-select",
                 name: "Quick Select",
                 ltr: true,
                 important: true,
-                badge: "مهم جداً • جه مقالي",
-                note: "ذاكروا الـ Quick Sort الأول! ملقتش له مصادر كتير زي باقي الالجورزمات — ده مصدر هندي كويس، وجه مقالي قبل كده فـ ذاكروه كويس.",
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/BP7GCALO2v8?si=3hGkjhqoWSqUlnUF" }]
+                badge: { ar: "مهم · مقالي", en: "High Priority · Essay" },
+                note: {
+                  ar: "ذاكر Quick Sort الأول. مصدر هندي كويس، وجه مقالي قبل كده فذاكره كويس.",
+                  en: "Study Quick Sort first. Good reference video — appeared as an essay question before."
+                },
+                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/BP7GCALO2v8?si=3hGkjhqoWSqUlnUF" }]
               }
             ]
           },
           {
             id: "complexity",
-            title: "Complexity & Recurrences",
-            icon: "📐",
+            title: { ar: "Complexity & Recurrences", en: "Complexity & Recurrences" },
             type: "topic",
             items: [
-              {
-                id: "asymptotic-notations",
-                name: "Asymptotic Notations",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/9pW2w0qX0QA?si=9O8mQuRXWNCs2CzH" }]
-              },
-              {
-                id: "master-theorem",
-                name: "Master Theorem",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/MTM1kxIa9Gc?si=W4gbkNjqLJuK4pLz" }]
-              },
+              { id: "asymptotic-notations", name: "Asymptotic Notations", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/9pW2w0qX0QA?si=9O8mQuRXWNCs2CzH" }] },
+              { id: "master-theorem", name: "Master Theorem", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/MTM1kxIa9Gc?si=W4gbkNjqLJuK4pLz" }] },
               {
                 id: "master-theorem-alt",
                 name: "Master Theorem (Another Source)",
                 ltr: true,
-                altBadge: "مصدر إضافي",
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/zE-XmhOqYOA?si=3zNX9jQopaJ9VSvs" }]
+                altBadge: { ar: "مصدر إضافي", en: "Extra Source" },
+                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/zE-XmhOqYOA?si=3zNX9jQopaJ9VSvs" }]
               },
-              {
-                id: "tree-method-explain",
-                name: "Tree Method — Explaining",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/furtt-gq78s?si=9F71LyX2iHr_pO-4" }]
-              },
-              {
-                id: "tree-method-questions",
-                name: "Tree Method — Questions",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/9K7RNqosx2s?si=cTklm9u0bdwzPHb4" }]
-              },
-              {
-                id: "substitution-method",
-                name: "Substitution Method",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/EXF2x1cT4yA?si=wmlYPqPsu0q3czjh" }]
-              }
+              { id: "tree-method-explain", name: "Tree Method — Explaining", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/furtt-gq78s?si=9F71LyX2iHr_pO-4" }] },
+              { id: "tree-method-questions", name: "Tree Method — Questions", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/9K7RNqosx2s?si=cTklm9u0bdwzPHb4" }] },
+              { id: "substitution-method", name: "Substitution Method", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/EXF2x1cT4yA?si=wmlYPqPsu0q3czjh" }] }
             ]
           }
         ]
       },
       {
         id: "amr",
-        title: "جزء د. عمرو",
-        pill: "السلايدات أساسية جداً!",
-        readLabel: "قراءة السلايدات",
+        title: { ar: "جزء د. عمرو", en: "Dr. Amr" },
+        pill: { ar: "السلايدات أساسية جداً", en: "Slides are primary" },
+        firstLabel: { ar: "فيديو / شرح", en: "Video" },
+        readLabel: { ar: "قراءة السلايدات", en: "Slides" },
         callout: {
-          type: "info",
-          html: "⚠️ <strong>تنبيه مهم:</strong> كل الفيديوهات في جزء د. عمرو مجرد عامل مساعد لتوضيح الفكرة — <strong>مش بديلة عن السلايدات!</strong> بعد ما تفهم الكونسبت، افتح السلايدات وافهم كل كلمة وكل الجورزم وكل كود كويس."
+          type: "warn",
+          text: {
+            ar: "تنبيه: الفيديوهات في جزء د. عمرو عامل مساعد للتوضيح فقط وليست بديلة عن السلايدات. ارجع اقرأ كل كلمة وكل كود في السلايدات.",
+            en: "Note: Videos in Dr. Amr's section are strictly supplementary. Read every word, algorithm, and code snippet in the slides."
+          }
         },
         sections: [
           {
             id: "amr-practice",
-            title: "التجهيز والملفات والحل",
-            icon: "🗂️",
+            title: { ar: "الملفات والحل", en: "Files & Practice" },
             type: "file",
             items: [
               {
                 id: "amr-slides",
-                name: "تنزيل سلايدات د. عمرو من الدرايف",
-                ltr: false,
-                note: "السلايدات كويسة ومهمة جداً بالنسبة لد. عمرو"
+                name: { ar: "تنزيل سلايدات د. عمرو من الدرايف", en: "Download Dr. Amr's lecture slides from Drive" }
               },
               {
                 id: "amr-end-questions",
-                name: "حل الأسئلة اللي في أواخر محاضرات د. عمرو (المحلولة)",
-                ltr: false
+                name: { ar: "حل الأسئلة الموجودة في أواخر محاضرات د. عمرو", en: "Solve end-of-lecture exercises (solved sheet)" }
               },
               {
                 id: "amr-essay",
-                name: "مذاكرة أسئلة المقالي المتوقعة (فهم كل الجورزم وكل كود)",
-                ltr: false,
+                name: { ar: "مذاكرة أسئلة المقالي المتوقعة (فهم كل الجورزم وكود)", en: "Review expected essay questions (algorithms & code)" },
                 important: true,
-                badge: "مهم"
+                badge: { ar: "مهم", en: "Important" }
               }
             ]
           },
           {
             id: "amr-lec1",
-            title: "محاضرة 1 — Heap Sort",
-            icon: "🌳",
+            title: { ar: "محاضرة 1 — Heap Sort", en: "Lecture 1 — Heap Sort" },
             type: "topic",
             items: [
               {
                 id: "heap-sort",
                 name: "Heap Sort",
                 ltr: true,
-                note: "مصدرين: م. عبدالرحمن جمال على الدرايف (Part 1: Intro to Tree + Part 2: Heap Sort)، والمصدر التاني عبد الباري (محتوى أجنبي لكن قوي).",
+                note: {
+                  ar: "مصدرين: م. عبدالرحمن جمال على الدرايف (Part 1 + Part 2) وعبد الباري.",
+                  en: "Two sources: Eng. Abdelrahman Gamal on Drive (Part 1 + Part 2) and Abdul Bari."
+                },
                 links: [
-                  {
-                    type: "drive",
-                    label: "Drive • Intro to Tree",
-                    url: "https://drive.google.com/drive/folders/1YW_EK7ve8uG7Ch-RbyLI6fjOBcINKW08"
-                  },
-                  {
-                    type: "drive",
-                    label: "Drive • Heap Sort",
-                    url: "https://drive.google.com/drive/folders/1QpXRZD9TQ82I4VnYUWOcYjN4wBvPvaCV"
-                  },
-                  {
-                    type: "yt",
-                    label: "عبد الباري",
-                    url: "https://youtu.be/HqPJF2L5h9U?si=bHLfmKKPS6bUD50i"
-                  }
+                  { type: "drive", label: "Drive · Intro to Tree", url: "https://drive.google.com/drive/folders/1YW_EK7ve8uG7Ch-RbyLI6fjOBcINKW08" },
+                  { type: "drive", label: "Drive · Heap Sort", url: "https://drive.google.com/drive/folders/1QpXRZD9TQ82I4VnYUWOcYjN4wBvPvaCV" },
+                  { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/HqPJF2L5h9U?si=bHLfmKKPS6bUD50i" }
                 ]
               }
             ]
           },
           {
             id: "amr-lec2",
-            title: "محاضرة 2 — Linear Sort",
-            icon: "⚡",
+            title: { ar: "محاضرة 2 — Linear Sort", en: "Lecture 2 — Linear Sort" },
             type: "topic",
             items: [
-              {
-                id: "count-sort",
-                name: "Count Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/oLKFjIIM53Y?si=7YIJ5f7eD9SfZRNK" }]
-              },
+              { id: "count-sort", name: "Count Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/oLKFjIIM53Y?si=7YIJ5f7eD9SfZRNK" }] },
               {
                 id: "bucket-sort",
                 name: "Bucket Sort",
                 ltr: true,
-                note: "ملقتش له محتوى عربي كويس — ده عبد الباري، كويس أوي.",
-                links: [{ type: "yt", label: "عبد الباري", url: "https://youtu.be/_HduCsmQHH8?si=SNsKn4Qg5aErcNoK" }]
+                note: { ar: "عبد الباري (أفضل مصدر متاح).", en: "Abdul Bari (best available source)." },
+                links: [{ type: "yt", labelKey: "abdulBari", url: "https://youtu.be/_HduCsmQHH8?si=SNsKn4Qg5aErcNoK" }]
               },
-              {
-                id: "radix-sort",
-                name: "Radix Sort",
-                ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/-X2h5IvOeug?si=UUyVKJX-IyFSn2Fb" }]
-              }
+              { id: "radix-sort", name: "Radix Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/-X2h5IvOeug?si=UUyVKJX-IyFSn2Fb" }] }
             ]
           },
           {
             id: "amr-lec3",
-            title: "محاضرة 3 — Greedy & Dynamic Programming",
-            icon: "💡",
+            title: { ar: "محاضرة 3 — Greedy & Dynamic Programming", en: "Lecture 3 — Greedy & Dynamic Programming" },
             type: "topic",
             callout: {
               type: "danger",
-              html: "🚫 <strong>ملغي (للاطلاع فقط):</strong> <span class=\"callout-ltr\">The dynamic programming version of knapsack problem (from slide 35 to slide 42) is For reference only — not included in exams.</span>"
+              text: {
+                ar: "ملغي (للاطلاع فقط): The dynamic programming version of knapsack problem (slides 35–42) is for reference only — not included in exams.",
+                en: "Excluded (reference only): The dynamic programming version of knapsack problem (slides 35–42) is not included in exams."
+              }
             },
             items: [
               {
                 id: "fibonacci-dp",
-                name: "Fibonacci Algorithm + Problem + DP Version",
+                name: "Fibonacci Algorithm + DP Version",
                 ltr: true,
-                note: "الفيديو للتوضيح وهيفهمك كويس — بعد الفهم افتح السلايدز وبص على كل حاجة.",
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/e0CAbRVYAWg?si=s-nfAi0E1lV7y68G" }]
+                note: { ar: "الفيديو للتوضيح — راجع السلايدات بعدها.", en: "Video for intuition — review the slides afterward." },
+                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/e0CAbRVYAWg?si=s-nfAi0E1lV7y68G" }]
               },
               {
                 id: "fractional-knapsack",
                 name: "Fractional Knapsack Problem (Greedy)",
                 ltr: true,
-                note: "عبد الباري (مفيش مصدر عربي كويس).",
-                links: [{ type: "yt", label: "عبد الباري", url: "https://youtu.be/oTTzNMHM05I?si=WoqBJXwLb0joOWS-" }]
+                links: [{ type: "yt", labelKey: "abdulBari", url: "https://youtu.be/oTTzNMHM05I?si=WoqBJXwLb0joOWS-" }]
               },
               {
                 id: "making-change-greedy",
                 name: "Making Change (Greedy)",
                 ltr: true,
-                links: [{ type: "yt", label: "يوتيوب", url: "https://youtu.be/3MbZfuR9r9M?si=bWidZymPJYzAEHam" }]
+                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/3MbZfuR9r9M?si=bWidZymPJYzAEHam" }]
               }
             ]
           },
           {
             id: "amr-lec4",
-            title: "محاضرة 4 — MST (Kruskal's & Prim's)",
-            icon: "🕸️",
+            title: { ar: "محاضرة 4 — MST (Kruskal's & Prim's)", en: "Lecture 4 — MST (Kruskal's & Prim's)" },
             type: "topic",
             items: [
               {
                 id: "kruskal-prim",
                 name: "Kruskal's & Prim's Algorithms (MST)",
                 ltr: true,
-                note: "شرح من عند عبد الباري + جزء م. عبدالرحمن على الدرايف (مراجعة سريعة على MST لحل المسائل على طول).",
+                note: {
+                  ar: "شرح عبد الباري + مراجعة م. عبدالرحمن على الدرايف لحل المسائل بسرعة.",
+                  en: "Abdul Bari explanation + Eng. Abdelrahman quick problem-solving review on Drive."
+                },
                 links: [
-                  {
-                    type: "yt",
-                    label: "عبد الباري",
-                    url: "https://youtu.be/4ZlRH0eK-qQ?si=mzNF_jaEYCl83DG3"
-                  },
-                  {
-                    type: "drive",
-                    label: "Drive • م. عبدالرحمن",
-                    url: "https://drive.google.com/drive/folders/1jw4rm2XmcTvp83nbntcq02veLEPx7FI3?usp=sharing"
-                  }
+                  { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/4ZlRH0eK-qQ?si=mzNF_jaEYCl83DG3" },
+                  { type: "drive", label: "Drive · MST Review", url: "https://drive.google.com/drive/folders/1jw4rm2XmcTvp83nbntcq02veLEPx7FI3?usp=sharing" }
                 ]
               }
             ]
           },
           {
             id: "amr-lec5",
-            title: "محاضرة 5 — Huffman Coding",
-            icon: "🧬",
+            title: { ar: "محاضرة 5 — Huffman Coding", en: "Lecture 5 — Huffman Coding" },
             type: "topic",
             items: [
               {
                 id: "huffman",
                 name: "Huffman Coding",
                 ltr: true,
-                note: "شرح من عند عبد الباري — بعد ما تفهم ارجع للسلايدات واقرأ كل كلمة كويس.",
-                links: [{ type: "yt", label: "عبد الباري", url: "https://youtu.be/co4_ahEDCho?si=FFvb3SRRJRQx6T-4" }]
+                note: { ar: "شرح عبد الباري — ارجع للسلايدات بعدها.", en: "Abdul Bari explanation — review the slides afterward." },
+                links: [{ type: "yt", labelKey: "abdulBari", url: "https://youtu.be/co4_ahEDCho?si=FFvb3SRRJRQx6T-4" }]
               }
             ]
           }
@@ -1381,166 +1116,76 @@
       },
       {
         id: "bank",
-        title: "بنك الأسئلة (PDF • 244 سؤال)",
-        pill: "Exam-Style + كويزات الدكتور",
-        firstLabel: "حلّيت الأسئلة",
-        readLabel: "راجعت الحل والشرح",
+        title: { ar: "بنك الأسئلة (244 سؤال)", en: "Question Bank (244)" },
+        pill: { ar: "Exam-Style + أسئلة الدكتور", en: "Exam-Style + Professor's Sheets" },
+        firstLabel: { ar: "حلّيت الأسئلة", en: "Solved" },
+        readLabel: { ar: "راجعت الحل", en: "Reviewed" },
         callout: {
           type: "info",
-          html: "💡 <strong>طريقة الحل:</strong> حل أسئلة كل محاضرة الأول من غير ما تبص على الإجابات، وبعدين راجع الحل والشرح (وبالنسبة لأسئلة الدكتور ابدأ بـ <strong>Section C</strong> ص 89–95 وبعدها راجع <strong>Section B</strong> ص 69–88)."
+          text: {
+            ar: "ابدأ بالحل في وضع الاختبار بدون النظر للإجابة، وبعدين راجع الشرح والملاحظات.",
+            en: "Start in Practice mode without peeking at answers, then review explanations and notes."
+          }
         },
         sections: [
           {
             id: "bank-sayed",
-            title: "Exam-Style — د. سيد (100 سؤال)",
-            icon: "📘",
+            title: { ar: "Exam-Style — د. سيد (100)", en: "Exam-Style — Dr. Elsayed (100)" },
             type: "topic",
             items: [
-              {
-                id: "qb-ch1",
-                name: "Chapter 1: Preliminaries for Analysis of Algorithms",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 3 | الحل والشرح ص 26–30",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ch1" }]
-              },
-              {
-                id: "qb-ch2",
-                name: "Chapter 2: Sort of Algorithms",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 5 | الحل والشرح ص 30–35",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ch2" }]
-              },
-              {
-                id: "qb-ch3",
-                name: "Chapter 3: Growth Functions of Algorithms",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 7 | الحل والشرح ص 35–39",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ch3" }]
-              },
-              {
-                id: "qb-ch4",
-                name: "Chapter 4: Recurrences and the Master Theorem",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 10 | الحل والشرح ص 39–43",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ch4" }]
-              },
-              {
-                id: "qb-ch5",
-                name: "Chapter 5: Quicksort and Selection",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 12 | الحل والشرح ص 43–47",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ch5" }]
-              }
+              { id: "qb-ch1", name: "Chapter 1: Preliminaries for Analysis of Algorithms", ltr: true, note: { ar: "20 سؤال · ص 3 / الحل ص 26–30", en: "20 questions · p. 3 / solutions pp. 26–30" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ch1" }] },
+              { id: "qb-ch2", name: "Chapter 2: Sort of Algorithms", ltr: true, note: { ar: "20 سؤال · ص 5 / الحل ص 30–35", en: "20 questions · p. 5 / solutions pp. 30–35" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ch2" }] },
+              { id: "qb-ch3", name: "Chapter 3: Growth Functions of Algorithms", ltr: true, note: { ar: "20 سؤال · ص 7 / الحل ص 35–39", en: "20 questions · p. 7 / solutions pp. 35–39" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ch3" }] },
+              { id: "qb-ch4", name: "Chapter 4: Recurrences and the Master Theorem", ltr: true, note: { ar: "20 سؤال · ص 10 / الحل ص 39–43", en: "20 questions · p. 10 / solutions pp. 39–43" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ch4" }] },
+              { id: "qb-ch5", name: "Chapter 5: Quicksort and Selection", ltr: true, note: { ar: "20 سؤال · ص 12 / الحل ص 43–47", en: "20 questions · p. 12 / solutions pp. 43–47" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ch5" }] }
             ]
           },
           {
             id: "bank-amr",
-            title: "Exam-Style — د. عمرو (100 سؤال)",
-            icon: "📗",
+            title: { ar: "Exam-Style — د. عمرو (100)", en: "Exam-Style — Dr. Amr (100)" },
             type: "topic",
             items: [
-              {
-                id: "qb-lec1",
-                name: "Lecture 1: Heap Sort",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 14 | الحل والشرح ص 47–51",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=lec1" }]
-              },
-              {
-                id: "qb-lec2",
-                name: "Lecture 2: Sorting in Linear Time",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 16 | الحل والشرح ص 51–55",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=lec2" }]
-              },
-              {
-                id: "qb-lec3",
-                name: "Lecture 3: Dynamic Programming and Greedy Algorithms",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 18 | الحل والشرح ص 56–60 (انتبه: أسئلة DP Knapsack ص 35–42 ملغية في الامتحان)",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=lec3" }]
-              },
-              {
-                id: "qb-lec4",
-                name: "Lecture 4: Minimum Spanning Trees",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 20 | الحل والشرح ص 60–64",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=lec4" }]
-              },
-              {
-                id: "qb-lec5",
-                name: "Lecture 5: Huffman Codes",
-                ltr: true,
-                note: "20 سؤال • الأسئلة ص 22 | الحل والشرح ص 64–68",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=lec5" }]
-              }
+              { id: "qb-lec1", name: "Lecture 1: Heap Sort", ltr: true, note: { ar: "20 سؤال · ص 14 / الحل ص 47–51", en: "20 questions · p. 14 / solutions pp. 47–51" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=lec1" }] },
+              { id: "qb-lec2", name: "Lecture 2: Sorting in Linear Time", ltr: true, note: { ar: "20 سؤال · ص 16 / الحل ص 51–55", en: "20 questions · p. 16 / solutions pp. 51–55" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=lec2" }] },
+              { id: "qb-lec3", name: "Lecture 3: Dynamic Programming and Greedy Algorithms", ltr: true, note: { ar: "20 سؤال · ص 18 / الحل ص 56–60 (انتبه: DP Knapsack ملغي)", en: "20 questions · p. 18 / solutions pp. 56–60 (DP Knapsack excluded)" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=lec3" }] },
+              { id: "qb-lec4", name: "Lecture 4: Minimum Spanning Trees", ltr: true, note: { ar: "20 سؤال · ص 20 / الحل ص 60–64", en: "20 questions · p. 20 / solutions pp. 60–64" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=lec4" }] },
+              { id: "qb-lec5", name: "Lecture 5: Huffman Codes", ltr: true, note: { ar: "20 سؤال · ص 22 / الحل ص 64–68", en: "20 questions · p. 22 / solutions pp. 64–68" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=lec5" }] }
             ]
           },
           {
             id: "bank-prof",
-            title: "أسئلة الدكتور والكويزات (44 سؤال)",
-            icon: "⭐",
+            title: { ar: "أسئلة الدكتور والكويزات (44)", en: "Professor's Reference Questions (44)" },
             type: "topic",
             items: [
-              {
-                id: "qb-quiz1",
-                name: "Quiz 1 (Questions 2 to 8)",
-                ltr: true,
-                note: "7 أسئلة • بدون حل ص 89–90 | محلول ومشروح ص 70–72",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=quiz1" }]
-              },
-              {
-                id: "qb-quiz2",
-                name: "Quiz 2 (Questions 1 to 10)",
-                ltr: true,
-                note: "10 أسئلة • بدون حل ص 90–91 | محلول ومشروح ص 73–76",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=quiz2" }]
-              },
-              {
-                id: "qb-ex3",
-                name: "Exercise 3: Algorithm analysis & design (Q1–Q10)",
-                ltr: true,
-                note: "10 أسئلة • بدون حل ص 91–92 | محلول ومشروح ص 77–80",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ex3" }]
-              },
-              {
-                id: "qb-ex1",
-                name: "Exercise 1: Theory of Algorithms (Q1–Q17)",
-                ltr: true,
-                note: "17 سؤال (مفيش Q10، وQ11 مكررة 11a و 11b) • بدون حل ص 93–95 | محلول ومشروح ص 81–88",
-                links: [{ type: "quiz", label: "افتح الأسئلة والحلول", url: "quiz.html?set=ex1" }]
-              }
+              { id: "qb-quiz1", name: "Quiz 1 (Questions 2 to 8)", ltr: true, note: { ar: "7 أسئلة · ص 89 / محلول ص 70–72", en: "7 questions · p. 89 / solved pp. 70–72" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=quiz1" }] },
+              { id: "qb-quiz2", name: "Quiz 2 (Questions 1 to 10)", ltr: true, note: { ar: "10 أسئلة · ص 90 / محلول ص 73–76", en: "10 questions · p. 90 / solved pp. 73–76" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=quiz2" }] },
+              { id: "qb-ex3", name: "Exercise 3: Algorithm analysis & design (Q1–Q10)", ltr: true, note: { ar: "10 أسئلة · ص 91 / محلول ص 77–80", en: "10 questions · p. 91 / solved pp. 77–80" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ex3" }] },
+              { id: "qb-ex1", name: "Exercise 1: Theory of Algorithms (Q1–Q17)", ltr: true, note: { ar: "17 سؤال (بدون Q10، و11 مكررة 11a/11b)", en: "17 questions (no Q10; Q11 split into 11a/11b)" }, links: [{ type: "quiz", labelKey: "openQuestions", url: "quiz.html?set=ex1" }] }
             ]
           },
           {
             id: "bank-extras",
-            title: "مراجعات إضافية من الـ PDF",
-            icon: "🎯",
+            title: { ar: "مراجعات إضافية", en: "Extra References" },
             type: "file",
             items: [
               {
                 id: "qb-missing-17",
-                name: "مراجعة الـ 17 سؤال اللي فكرتها مش كاملة في المحاضرات (جدول ص 69)",
-                ltr: false,
+                name: { ar: "مراجعة الـ 17 سؤال غير كاملة في المحاضرات (ص 69)", en: "17 questions not fully covered in lectures (p. 69)" },
                 important: true,
-                badge: "مهم جداً",
-                note: "كل سؤال منهم تحته Note بتشرح الفكرة الناقصة (مثل GCD بالطرح، binary search على strings، combinations، إلخ).",
-                links: [{ type: "quiz", label: "افتح الجدول", url: "quiz.html?set=missing" }]
+                badge: { ar: "مهم", en: "Important" },
+                links: [{ type: "quiz", labelKey: "openTable", url: "quiz.html?set=missing" }]
               },
               {
                 id: "qb-quick-key",
-                name: "المراجعة السريعة بالإجابات من Quick answer key (ص 25)",
-                ltr: false,
-                links: [{ type: "quiz", label: "افتح مفتاح الإجابات", url: "quiz.html?set=key" }]
+                name: { ar: "Quick Answer Key (ص 25)", en: "Quick Answer Key (p. 25)" },
+                links: [{ type: "quiz", labelKey: "openKey", url: "quiz.html?set=key" }]
               },
               {
                 id: "qb-solving-guide",
-                name: "الدليل الشامل لطرق حل مسائل الامتحانات (6 عائلات رئيسية)",
-                ltr: false,
+                name: { ar: "دليل طرق حل المسائل (6 عائلات رئيسية)", en: "Master Problem-Solving Guide (6 families)" },
                 important: true,
-                badge: "ملخص ذهبي",
-                note: "ملخص القوانين والتركات: Binary Search، Loops، Recurrences، Master Theorem، جدول مقارنة خوارزميات الترتيب.",
-                links: [{ type: "quiz", label: "افتح الدليل", url: "quiz.html?set=guide" }]
+                badge: { ar: "ملخص", en: "Summary" },
+                links: [{ type: "quiz", labelKey: "openGuide", url: "quiz.html?set=guide" }]
               }
             ]
           }
@@ -1548,12 +1193,21 @@
       }
     ];
 
-    // State management
     let state = loadState();
+    let lang = loadLang();
     let currentPart = "all";
     let currentFilter = "all";
     let searchQuery = "";
     const openNotes = new Set();
+
+    function loadLang() {
+      try {
+        const v = localStorage.getItem(LANG_KEY);
+        return v === "en" ? "en" : "ar";
+      } catch {
+        return "ar";
+      }
+    }
 
     function loadState() {
       try {
@@ -1565,17 +1219,16 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // Ignore storage errors
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function t(val) {
+      if (val && typeof val === "object" && !Array.isArray(val)) return val[lang] || val.ar || val.en || "";
+      return val || "";
     }
 
     function getItemState(id) {
-      if (!state[id]) {
-        state[id] = { done: false, video: false, book: false, note: "" };
-      }
+      if (!state[id]) state[id] = { done: false, video: false, book: false, note: "" };
       return state[id];
     }
 
@@ -1586,88 +1239,85 @@
     }
 
     function calcStats(partList) {
-      let totalTopics = 0;
-      let doneVideos = 0;
-      let doneBook = 0;
-      let totalFiles = 0;
-      let doneFiles = 0;
-      let totalCheckable = 0;
-      let doneCheckable = 0;
-
+      let totalTopics = 0, doneVideos = 0, doneBook = 0, totalFiles = 0, doneFiles = 0, totalCheckable = 0, doneCheckable = 0;
       partList.forEach((part) => {
         part.sections.forEach((section) => {
           section.items.forEach((item) => {
             const s = getItemState(item.id);
             if (section.type === "file") {
-              totalFiles++;
-              totalCheckable++;
-              if (s.done) {
-                doneFiles++;
-                doneCheckable++;
-              }
+              totalFiles++; totalCheckable++;
+              if (s.done) { doneFiles++; doneCheckable++; }
             } else {
-              totalTopics++;
-              totalCheckable += 2;
-              if (s.video) {
-                doneVideos++;
-                doneCheckable++;
-              }
-              if (s.book) {
-                doneBook++;
-                doneCheckable++;
-              }
+              totalTopics++; totalCheckable += 2;
+              if (s.video) { doneVideos++; doneCheckable++; }
+              if (s.book) { doneBook++; doneCheckable++; }
             }
           });
         });
       });
-
       const pct = totalCheckable ? Math.round((doneCheckable / totalCheckable) * 100) : 0;
       return { totalTopics, doneVideos, doneBook, totalFiles, doneFiles, totalCheckable, doneCheckable, pct };
     }
 
+    function applyChrome() {
+      const u = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("pageTitle").textContent = u.title;
+      document.getElementById("pageSubtitle").textContent = u.subtitle;
+      document.getElementById("navGuide").textContent = u.navGuide;
+      document.getElementById("navQuiz").textContent = u.navQuiz;
+      document.getElementById("langToggle").textContent = u.langBtn;
+      const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
+      document.getElementById("themeToggle").textContent = isDark ? u.light : u.dark;
+      document.getElementById("resetBtn").textContent = u.reset;
+      document.getElementById("resetConfirmText").textContent = u.resetConfirm;
+      document.getElementById("confirmResetYes").textContent = u.resetYes;
+      document.getElementById("confirmResetNo").textContent = u.resetNo;
+      document.getElementById("fltAll").textContent = u.all;
+      document.getElementById("fltPending").textContent = u.pending;
+      document.getElementById("fltDone").textContent = u.done;
+      document.getElementById("searchInput").placeholder = u.search;
+      document.getElementById("footerLeft").textContent = u.footerLeft;
+      document.getElementById("statFilesLabel").textContent = u.statFiles;
+    }
+
+    function renderSwitcher() {
+      const u = UI[lang];
+      const statsMap = {
+        all: calcStats(PARTS).pct,
+        sayed: calcStats([PARTS[0]]).pct,
+        amr: calcStats([PARTS[1]]).pct,
+        bank: calcStats([PARTS[2]]).pct
+      };
+      const tabs = [
+        { id: "all", label: u.partAll },
+        { id: "sayed", label: u.partSayed },
+        { id: "amr", label: u.partAmr },
+        { id: "bank", label: u.partBank }
+      ];
+      document.getElementById("partSwitcher").innerHTML = tabs
+        .map(
+          (tab) => `<button class="part-btn${currentPart === tab.id ? " active" : ""}" data-part="${tab.id}">
+            <span>${tab.label}</span>
+            <span class="part-pct">${statsMap[tab.id]}%</span>
+          </button>`
+        )
+        .join("");
+    }
+
     function updateStats() {
-      const allStats = calcStats(PARTS);
-      const sayedStats = calcStats([PARTS[0]]);
-      const amrStats = calcStats([PARTS[1]]);
-      const bankStats = calcStats([PARTS[2]]);
-
-      document.getElementById("pctAll").textContent = `${allStats.pct}%`;
-      document.getElementById("pctSayed").textContent = `${sayedStats.pct}%`;
-      document.getElementById("pctAmr").textContent = `${amrStats.pct}%`;
-      document.getElementById("pctBank").textContent = `${bankStats.pct}%`;
-
+      const u = UI[lang];
       const activeParts = currentPart === "all" ? PARTS : PARTS.filter((p) => p.id === currentPart);
-      const active =
-        currentPart === "all"
-          ? allStats
-          : currentPart === "sayed"
-            ? sayedStats
-            : currentPart === "amr"
-              ? amrStats
-              : bankStats;
+      const active = calcStats(activeParts);
 
-      const labelMap = {
-        all: "نسبة الإنجاز الكلية (الشرح + بنك الأسئلة)",
-        sayed: "نسبة الإنجاز — جزء د. سيد",
-        amr: "نسبة الإنجاز — جزء د. عمرو",
-        bank: "نسبة الإنجاز — بنك الأسئلة (244 سؤال)"
-      };
-      const videoLabelMap = {
-        all: "🎥 فيديوهات / حل",
-        sayed: "🎥 فيديوهات / شرح",
-        amr: "🎥 فيديوهات / شرح",
-        bank: "✍️ حلّيت الأسئلة"
-      };
-      const readLabelMap = {
-        all: "📖 الكتاب / السلايدات / المراجعة",
-        sayed: "📖 قراءة من الكتاب",
-        amr: "📑 قراءة السلايدات",
-        bank: "✅ راجعت الحل والشرح"
-      };
+      const pLabels = { all: u.progressAll, sayed: u.progressSayed, amr: u.progressAmr, bank: u.progressBank };
+      const vLabels = { all: u.statVideoAll, sayed: u.statVideoStudy, amr: u.statVideoStudy, bank: u.statVideoBank };
+      const rLabels = { all: u.statReadAll, sayed: u.statReadSayed, amr: u.statReadAmr, bank: u.statReadBank };
 
-      document.getElementById("progressLabel").textContent = labelMap[currentPart];
-      document.getElementById("statVideoLabel").textContent = videoLabelMap[currentPart];
-      document.getElementById("statReadLabel").textContent = readLabelMap[currentPart];
+      document.getElementById("progressLabel").textContent = pLabels[currentPart];
+      document.getElementById("statVideoLabel").textContent = vLabels[currentPart];
+      document.getElementById("statReadLabel").textContent = rLabels[currentPart];
       document.getElementById("overallPercent").textContent = `${active.pct}%`;
       document.getElementById("overallFraction").textContent = `${active.doneCheckable} / ${active.totalCheckable}`;
       document.getElementById("overallBar").style.width = `${active.pct}%`;
@@ -1676,10 +1326,7 @@
       document.getElementById("statFiles").textContent = `${active.doneFiles} / ${active.totalFiles}`;
 
       const banner = document.getElementById("doneBanner");
-      banner.textContent =
-        currentPart === "all"
-          ? "عاش يا بطل! خلّصت المنهج وبنك الأسئلة كله 💯 بالتوفيق في الامتحان!"
-          : `عاش يا بطل! خلّصت ${activeParts[0].title} كله 💯`;
+      banner.textContent = currentPart === "all" ? u.doneAll : u.donePart(t(activeParts[0].title));
       banner.classList.toggle("show", active.totalCheckable > 0 && active.pct === 100);
     }
 
@@ -1692,6 +1339,9 @@
     }
 
     function render() {
+      applyChrome();
+      renderSwitcher();
+      const u = UI[lang];
       const app = document.getElementById("app");
       app.innerHTML = "";
       const q = searchQuery.trim().toLowerCase();
@@ -1700,22 +1350,19 @@
 
       partsToShow.forEach((part) => {
         const partWrapper = document.createElement("div");
-        let partHasVisibleItems = false;
+        let partHasVisible = false;
 
         if (currentPart === "all") {
           const ph = document.createElement("div");
           ph.className = "part-heading";
-          ph.innerHTML = `
-            <h2>${part.title}</h2>
-            <span class="part-pill ${part.id}">${part.pill}</span>
-          `;
+          ph.innerHTML = `<h2>${t(part.title)}</h2><span>${t(part.pill)}</span>`;
           partWrapper.appendChild(ph);
         }
 
         if (part.callout && !q && currentFilter === "all") {
           const c = document.createElement("div");
-          c.className = `callout callout-${part.callout.type}`;
-          c.innerHTML = `<div>${part.callout.html}</div>`;
+          c.className = `callout ${part.callout.type === "warn" ? "warn" : ""}`;
+          c.textContent = t(part.callout.text);
           partWrapper.appendChild(c);
         }
 
@@ -1725,150 +1372,129 @@
             if (currentFilter === "pending" && done) return false;
             if (currentFilter === "done" && !done) return false;
             if (q) {
-              const hay = `${part.title} ${section.title} ${item.name} ${item.note || ""}`.toLowerCase();
+              const hay = `${t(part.title)} ${t(section.title)} ${t(item.name)} ${t(item.note)}`.toLowerCase();
               if (!hay.includes(q)) return false;
             }
             return true;
           });
 
-          if (filteredItems.length === 0) return;
+          if (!filteredItems.length) return;
           renderedAny = true;
-          partHasVisibleItems = true;
+          partHasVisible = true;
 
-          const secDoneCount = section.items.filter((it) => isItemDone(section, it)).length;
+          const secDone = section.items.filter((it) => isItemDone(section, it)).length;
           const secEl = document.createElement("section");
           secEl.className = "section";
-
-          const header = document.createElement("div");
-          header.className = "section-header";
-          header.innerHTML = `
-            <h3 class="section-title"><span>${section.icon}</span><span>${section.title}</span></h3>
-            <span class="section-count">${secDoneCount} / ${section.items.length}</span>
-          `;
-          secEl.appendChild(header);
+          secEl.innerHTML = `<div class="section-header">
+            <h3 class="section-title">${t(section.title)}</h3>
+            <span class="section-count">${secDone} / ${section.items.length}</span>
+          </div>`;
 
           if (section.callout) {
             const sc = document.createElement("div");
-            sc.className = `callout callout-${section.callout.type}`;
-            sc.innerHTML = `<div>${section.callout.html}</div>`;
+            sc.className = `callout ${section.callout.type}`;
+            sc.textContent = t(section.callout.text);
             secEl.appendChild(sc);
           }
 
           const list = document.createElement("div");
-          list.className = "topic-list";
+          list.className = "item-list";
 
           filteredItems.forEach((item) => {
             const s = getItemState(item.id);
             const done = isItemDone(section, item);
             const isNoteOpen = openNotes.has(item.id);
-
-            const card = document.createElement("div");
-            card.className = `topic-card${item.important ? " important" : ""}${done ? " completed" : ""}`;
+            const row = document.createElement("div");
+            row.className = `item-row${item.important ? " important" : ""}${done ? " completed" : ""}`;
 
             const badgeHtml = item.badge
-              ? `<span class="tag tag-important">⭐ ${item.badge}</span>`
+              ? `<span class="tag tag-warn">${t(item.badge)}</span>`
               : item.altBadge
-                ? `<span class="tag tag-alt">${item.altBadge}</span>`
+                ? `<span class="tag tag-muted">${t(item.altBadge)}</span>`
                 : "";
 
             const subChecksHtml =
               section.type === "topic"
-                ? `
-                  <div class="sub-checks">
+                ? `<div class="sub-checks">
                     <label class="sub-pill${s.video ? " checked" : ""}">
                       <input type="checkbox" data-action="video" data-id="${item.id}" ${s.video ? "checked" : ""} />
-                      <span>${part.firstLabel || "فيديو / شرح"}</span>
+                      <span>${t(part.firstLabel)}</span>
                     </label>
                     <label class="sub-pill${s.book ? " checked" : ""}">
                       <input type="checkbox" data-action="book" data-id="${item.id}" ${s.book ? "checked" : ""} />
-                      <span>${part.readLabel}</span>
+                      <span>${t(part.readLabel)}</span>
                     </label>
-                  </div>
-                `
+                  </div>`
                 : "";
 
             const linksHtml = (item.links || [])
               .map((lk) => {
-                const icon = lk.type === "drive" ? "📁" : lk.type === "quiz" ? "📝" : "▶";
+                const label = lk.labelKey ? u[lk.labelKey] : lk.label;
                 const attrs = lk.type === "quiz" ? "" : ` target="_blank" rel="noopener noreferrer"`;
-                return `<a class="link-btn ${lk.type}" href="${lk.url}"${attrs}>${icon} ${lk.label}</a>`;
+                return `<a class="link-btn ${lk.type}" href="${lk.url}"${attrs}>${label}</a>`;
               })
               .join("");
 
-            card.innerHTML = `
-              <div class="topic-main">
-                <div class="topic-left">
-                  <label class="check-wrap" title="تحديد كمكتمل">
+            row.innerHTML = `
+              <div class="item-main">
+                <div class="item-left">
+                  <label class="check-wrap">
                     <input type="checkbox" data-action="main" data-type="${section.type}" data-id="${item.id}" ${done ? "checked" : ""} />
-                    <span class="check-box">
-                      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </span>
+                    <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                   </label>
-                  <div class="topic-info">
-                    <div class="topic-title-row">
-                      <span class="topic-name${item.ltr ? " ltr" : ""}">${item.name}</span>
+                  <div class="item-info">
+                    <div class="item-title-row">
+                      <span class="item-name${item.ltr ? " ltr" : ""}">${t(item.name)}</span>
                       ${badgeHtml}
                     </div>
-                    ${item.note ? `<p class="topic-note-text">${item.note}</p>` : ""}
+                    ${item.note ? `<p class="item-note">${t(item.note)}</p>` : ""}
                     ${subChecksHtml}
                   </div>
                 </div>
-                <div class="topic-actions">
+                <div class="item-actions">
                   ${linksHtml}
-                  <button class="note-btn${s.note.trim() ? " has-note" : ""}" data-action="toggle-note" data-id="${item.id}">
-                    ✎ ملاحظة
-                  </button>
+                  <button class="note-btn${s.note.trim() ? " has-note" : ""}" data-action="toggle-note" data-id="${item.id}">${u.note}</button>
                 </div>
               </div>
-              <div class="note-area${isNoteOpen ? " open" : ""}" id="note-${item.id}">
-                <textarea placeholder="اكتب ملاحظاتك أو الأسئلة الصعبة هنا..." data-action="note" data-id="${item.id}">${escapeHtml(s.note)}</textarea>
+              <div class="note-area${isNoteOpen ? " open" : ""}">
+                <textarea placeholder="${u.notePh}" data-action="note" data-id="${item.id}">${escapeHtml(s.note)}</textarea>
               </div>
             `;
-
-            list.appendChild(card);
+            list.appendChild(row);
           });
 
           secEl.appendChild(list);
           partWrapper.appendChild(secEl);
         });
 
-        if (partHasVisibleItems) {
-          app.appendChild(partWrapper);
-        }
+        if (partHasVisible) app.appendChild(partWrapper);
       });
 
-      if (!renderedAny) {
-        app.innerHTML = `<div class="empty-state">مفيش عناصر مطابقة للفلتر أو البحث الحالي.</div>`;
-      }
-
+      if (!renderedAny) app.innerHTML = `<div class="empty-state">${u.empty}</div>`;
       updateStats();
     }
 
-    // Event delegation
+    // Events
+    document.getElementById("partSwitcher").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-part]");
+      if (!btn) return;
+      currentPart = btn.dataset.part;
+      render();
+    });
+
     document.getElementById("app").addEventListener("change", (e) => {
       const target = e.target;
-      const action = target.dataset.action;
-      const id = target.dataset.id;
+      const { action, id, type } = target.dataset;
       if (!action || !id) return;
-
       const s = getItemState(id);
       if (action === "main") {
-        const checked = target.checked;
-        if (target.dataset.type === "file") {
-          s.done = checked;
-        } else {
-          s.done = checked;
-          s.video = checked;
-          s.book = checked;
-        }
+        if (type === "file") s.done = target.checked;
+        else { s.done = target.checked; s.video = target.checked; s.book = target.checked; }
       } else if (action === "video") {
-        s.video = target.checked;
-        s.done = s.video && s.book;
+        s.video = target.checked; s.done = s.video && s.book;
       } else if (action === "book") {
-        s.book = target.checked;
-        s.done = s.video && s.book;
+        s.book = target.checked; s.done = s.video && s.book;
       }
-
       saveState();
       render();
     });
@@ -1877,11 +1503,8 @@
       const btn = e.target.closest("[data-action='toggle-note']");
       if (!btn) return;
       const id = btn.dataset.id;
-      if (openNotes.has(id)) {
-        openNotes.delete(id);
-      } else {
-        openNotes.add(id);
-      }
+      if (openNotes.has(id)) openNotes.delete(id);
+      else openNotes.add(id);
       render();
       if (openNotes.has(id)) {
         const ta = document.querySelector(`textarea[data-id="${id}"]`);
@@ -1890,69 +1513,46 @@
     });
 
     document.getElementById("app").addEventListener("input", (e) => {
-      const target = e.target;
-      if (target.dataset.action !== "note") return;
-      const id = target.dataset.id;
+      if (e.target.dataset.action !== "note") return;
+      const id = e.target.dataset.id;
       const s = getItemState(id);
-      s.note = target.value;
+      s.note = e.target.value;
       saveState();
-
       const btn = document.querySelector(`[data-action="toggle-note"][data-id="${id}"]`);
       if (btn) btn.classList.toggle("has-note", s.note.trim().length > 0);
     });
 
-    // Part Switcher
-    document.querySelectorAll(".part-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".part-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentPart = btn.dataset.part;
-        render();
-      });
-    });
-
-    // Filters
     document.querySelectorAll(".filter-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll(".filter-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".filter-tab").forEach((x) => x.classList.remove("active"));
         tab.classList.add("active");
         currentFilter = tab.dataset.filter;
         render();
       });
     });
 
-    // Search
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
       render();
     });
 
-    // Theme
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      const isDark = theme === "dark";
-      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
-      document.getElementById("themeText").textContent = isDark ? "فاتح" : "داكن";
-      try {
-        localStorage.setItem(THEME_KEY, theme);
-      } catch {
-        // ignore
-      }
-    }
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+      render();
+    });
 
     document.getElementById("themeToggle").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(cur === "dark" ? "light" : "dark");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      applyChrome();
     });
 
-    // Reset with inline confirmation
     const confirmBar = document.getElementById("confirmReset");
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      confirmBar.classList.toggle("show");
-    });
-    document.getElementById("confirmResetNo").addEventListener("click", () => {
-      confirmBar.classList.remove("show");
-    });
+    document.getElementById("resetBtn").addEventListener("click", () => confirmBar.classList.toggle("show"));
+    document.getElementById("confirmResetNo").addEventListener("click", () => confirmBar.classList.remove("show"));
     document.getElementById("confirmResetYes").addEventListener("click", () => {
       state = {};
       openNotes.clear();
@@ -1961,13 +1561,13 @@
       render();
     });
 
-    // Init
     try {
       const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
-    } catch {
-      // ignore
-    }
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch {}
+
     render();
   </script>
 </body>
