@@ -902,7 +902,11 @@
               {
                 id: "drive-download",
                 name: { ar: "تنزيل ملفات الدرايف (كتاب د. سيد + الكويزات + ملفات المعيد)", en: "Download Drive files (textbook, quizzes, TA sheets)" },
-                note: { ar: "الأساس اللي هنذاكر ونحل منه", en: "Primary study and problem source" }
+                note: { ar: "الأساس اللي هنذاكر ونحل منه", en: "Primary study and problem source" },
+                links: [
+                  { type: "drive", label: "Drive · Dr. Elsayed", url: "https://drive.google.com/drive/folders/1wlVbVcPCy2NuIuB0UHJKkGIiHY4QxGew" },
+                  { type: "drive", label: "Drive · All Lectures", url: "https://drive.google.com/drive/folders/1HfzMutHa8kiwNrhdrDUbM-S9Y2XD-sfU" }
+                ]
               },
               {
                 id: "ta-files",
@@ -921,6 +925,25 @@
             ]
           },
           {
+            id: "sayed-chapters-pdf",
+            title: { ar: "فصول الكتاب — PDF (درايف د. سيد)", en: "Textbook Chapters — PDF (Dr. Elsayed Drive)" },
+            type: "file",
+            items: [
+              { id: "sayed-pdf-ch1", name: "Chapter 1 — Preliminaries for Analysis of Algorithms", ltr: true, note: { ar: "3.5 MB · PDF", en: "3.5 MB · PDF" }, links: [{ type: "drive", label: "PDF · Ch 1", url: "https://drive.google.com/file/d/1qarmUIB-KzLO0HfZHXlkiZsXowdcBRnZ/view" }] },
+              { id: "sayed-pdf-ch2", name: "Chapter 2 — Sort of Algorithms", ltr: true, note: { ar: "6.4 MB · PDF", en: "6.4 MB · PDF" }, links: [{ type: "drive", label: "PDF · Ch 2", url: "https://drive.google.com/file/d/1hiMkdKzLMnZBL19KDegOJKNo0tQ2-b0g/view" }] },
+              { id: "sayed-pdf-ch3", name: "Chapter 3 — Growth Functions of Algorithms", ltr: true, note: { ar: "4.5 MB · PDF", en: "4.5 MB · PDF" }, links: [{ type: "drive", label: "PDF · Ch 3", url: "https://drive.google.com/file/d/1KLl6aTZ2zLE2ioyX3nyFyfZ3KFkR9poq/view" }] },
+              { id: "sayed-pdf-ch4", name: "Chapter 4 — Recurrences and the Master Theorem", ltr: true, note: { ar: "4.9 MB · PDF", en: "4.9 MB · PDF" }, links: [{ type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }] },
+              { id: "sayed-pdf-ch5", name: "Chapter 5 — Quicksort and Selection", ltr: true, note: { ar: "8.4 MB · PDF", en: "8.4 MB · PDF" }, links: [{ type: "drive", label: "PDF · Ch 5", url: "https://drive.google.com/file/d/1kerDDcFY26y-mC4w8sweZU13gLl33eaS/view" }] },
+              { id: "sayed-pdf-ch6", name: "Chapter 6 — Algorithms D&A", ltr: true, note: { ar: "3.2 MB · PDF", en: "3.2 MB · PDF" }, links: [{ type: "drive", label: "PDF · Ch 6", url: "https://drive.google.com/file/d/1m9kxPJl7R3z1BrdQv6rK5fjquLNP0ANA/view" }] },
+              {
+                id: "sayed-slides-ref",
+                name: { ar: "فولدر السلايدات (مش هنذاكر منها للامتحان)", en: "Slides folder (not for exam study)" },
+                note: { ar: "Lectures 1–4 — للمرجعية فقط", en: "Lectures 1–4 — reference only" },
+                links: [{ type: "drive", label: "Drive · Slides Folder", url: "https://drive.google.com/drive/folders/1ERic44E_RzFG7sw9FshBi3YhYz-sKUwJ" }]
+              }
+            ]
+          },
+          {
             id: "sorting",
             title: { ar: "Sorting Algorithms", en: "Sorting Algorithms" },
             type: "topic",
@@ -928,8 +951,8 @@
               { id: "bubble-sort", name: "Bubble Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/pIEGHDZHOCk?si=68fcVd0i3UuQ3Q_D" }] },
               { id: "insertion-sort", name: "Insertion Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/JecAk1FAOck?si=xsDhWv0Ac8aZCjYl" }] },
               { id: "selection-sort", name: "Selection Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/EnodMqJuQEo?si=uw2vLH97_YTbhIBd" }] },
-              { id: "merge-sort", name: "Merge Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/3P43wofKYOM?si=e48TRf3AJsPUMHWV" }] },
-              { id: "quick-sort", name: "Quick Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/lOB2TIwBiX8?si=bM4joW1n1FfJe4ow" }] }
+              { id: "merge-sort", name: "Merge Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/3P43wofKYOM?si=e48TRf3AJsPUMHWV" }, { type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }] },
+              { id: "quick-sort", name: "Quick Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/lOB2TIwBiX8?si=bM4joW1n1FfJe4ow" }, { type: "drive", label: "PDF · Ch 5", url: "https://drive.google.com/file/d/1kerDDcFY26y-mC4w8sweZU13gLl33eaS/view" }] }
             ]
           },
           {
@@ -937,7 +960,7 @@
             title: { ar: "Searching & Selection", en: "Searching & Selection" },
             type: "topic",
             items: [
-              { id: "binary-search", name: "Binary Search", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/qxhfkoDGGZc?si=tonwfiac7ZutaZEO" }] },
+              { id: "binary-search", name: "Binary Search", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/qxhfkoDGGZc?si=tonwfiac7ZutaZEO" }, { type: "drive", label: "PDF · Ch 2", url: "https://drive.google.com/file/d/1hiMkdKzLMnZBL19KDegOJKNo0tQ2-b0g/view" }] },
               {
                 id: "quick-select",
                 name: "Quick Select",
@@ -948,7 +971,7 @@
                   ar: "ذاكر Quick Sort الأول. مصدر هندي كويس، وجه مقالي قبل كده فذاكره كويس.",
                   en: "Study Quick Sort first. Good reference video — appeared as an essay question before."
                 },
-                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/BP7GCALO2v8?si=3hGkjhqoWSqUlnUF" }]
+                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/BP7GCALO2v8?si=3hGkjhqoWSqUlnUF" }, { type: "drive", label: "PDF · Ch 5", url: "https://drive.google.com/file/d/1kerDDcFY26y-mC4w8sweZU13gLl33eaS/view" }]
               }
             ]
           },
@@ -957,18 +980,18 @@
             title: { ar: "Complexity & Recurrences", en: "Complexity & Recurrences" },
             type: "topic",
             items: [
-              { id: "asymptotic-notations", name: "Asymptotic Notations", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/9pW2w0qX0QA?si=9O8mQuRXWNCs2CzH" }] },
-              { id: "master-theorem", name: "Master Theorem", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/MTM1kxIa9Gc?si=W4gbkNjqLJuK4pLz" }] },
+              { id: "asymptotic-notations", name: "Asymptotic Notations", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/9pW2w0qX0QA?si=9O8mQuRXWNCs2CzH" }, { type: "drive", label: "PDF · Ch 3", url: "https://drive.google.com/file/d/1KLl6aTZ2zLE2ioyX3nyFyfZ3KFkR9poq/view" }] },
+              { id: "master-theorem", name: "Master Theorem", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/MTM1kxIa9Gc?si=W4gbkNjqLJuK4pLz" }, { type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }] },
               {
                 id: "master-theorem-alt",
                 name: "Master Theorem (Another Source)",
                 ltr: true,
                 altBadge: { ar: "مصدر إضافي", en: "Extra Source" },
-                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/zE-XmhOqYOA?si=3zNX9jQopaJ9VSvs" }]
+                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/zE-XmhOqYOA?si=3zNX9jQopaJ9VSvs" }, { type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }]
               },
-              { id: "tree-method-explain", name: "Tree Method — Explaining", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/furtt-gq78s?si=9F71LyX2iHr_pO-4" }] },
-              { id: "tree-method-questions", name: "Tree Method — Questions", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/9K7RNqosx2s?si=cTklm9u0bdwzPHb4" }] },
-              { id: "substitution-method", name: "Substitution Method", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/EXF2x1cT4yA?si=wmlYPqPsu0q3czjh" }] }
+              { id: "tree-method-explain", name: "Tree Method — Explaining", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/furtt-gq78s?si=9F71LyX2iHr_pO-4" }, { type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }] },
+              { id: "tree-method-questions", name: "Tree Method — Questions", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/9K7RNqosx2s?si=cTklm9u0bdwzPHb4" }, { type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }] },
+              { id: "substitution-method", name: "Substitution Method", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/EXF2x1cT4yA?si=wmlYPqPsu0q3czjh" }, { type: "drive", label: "PDF · Ch 4", url: "https://drive.google.com/file/d/1kfK_2KVMo1C-2dWZQsRAODt7yg6b4cAs/view" }] }
             ]
           }
         ]
@@ -994,7 +1017,8 @@
             items: [
               {
                 id: "amr-slides",
-                name: { ar: "تنزيل سلايدات د. عمرو من الدرايف", en: "Download Dr. Amr's lecture slides from Drive" }
+                name: { ar: "تنزيل سلايدات د. عمرو من الدرايف", en: "Download Dr. Amr's lecture slides from Drive" },
+                links: [{ type: "drive", label: "Drive · Dr. Amr", url: "https://drive.google.com/drive/folders/1g2WBORVZlzwRjilgtMIFrV95E73xckVX" }]
               },
               {
                 id: "amr-end-questions",
@@ -1006,6 +1030,18 @@
                 important: true,
                 badge: { ar: "مهم", en: "Important" }
               }
+            ]
+          },
+          {
+            id: "amr-lectures-pdf",
+            title: { ar: "محاضرات د. عمرو — PDF (السلايدات)", en: "Dr. Amr Lectures — PDF (Slides)" },
+            type: "file",
+            items: [
+              { id: "amr-pdf-lec1", name: "Lecture 1 — Heap Sort", ltr: true, note: { ar: "1.8 MB · PDF", en: "1.8 MB · PDF" }, links: [{ type: "drive", label: "PDF · Lec 1", url: "https://drive.google.com/file/d/15E8atNhm1O1CzuNQqxVdTL8gLjXRLaNc/view" }] },
+              { id: "amr-pdf-lec2", name: "Lecture 2 — Sorting in Linear Time", ltr: true, note: { ar: "1.9 MB · PDF", en: "1.9 MB · PDF" }, links: [{ type: "drive", label: "PDF · Lec 2", url: "https://drive.google.com/file/d/1eg0kWA9920mnQ4Hp82kx9jWbpXrUgdAe/view" }] },
+              { id: "amr-pdf-lec3", name: "Lecture 3 — Greedy & Dynamic Programming", ltr: true, note: { ar: "1.9 MB · PDF", en: "1.9 MB · PDF" }, links: [{ type: "drive", label: "PDF · Lec 3", url: "https://drive.google.com/file/d/1XqJ0Y68zkc0lPRY2NydzP0Z8JD24Csua/view" }] },
+              { id: "amr-pdf-lec4", name: "Lecture 4 — Minimum Spanning Trees", ltr: true, note: { ar: "2.2 MB · PDF", en: "2.2 MB · PDF" }, links: [{ type: "drive", label: "PDF · Lec 4", url: "https://drive.google.com/file/d/1wqlYY5z-bl4_gTZJdJ_lKSj_qnWP8lmM/view" }] },
+              { id: "amr-pdf-lec5", name: "Lecture 5 — Huffman Codes", ltr: true, note: { ar: "2.2 MB · PDF", en: "2.2 MB · PDF" }, links: [{ type: "drive", label: "PDF · Lec 5", url: "https://drive.google.com/file/d/1czowl7cuhlCkwlBupOk0lUDoH4q13fKG/view" }] }
             ]
           },
           {
@@ -1022,6 +1058,7 @@
                   en: "Two sources: Eng. Abdelrahman Gamal on Drive (Part 1 + Part 2) and Abdul Bari."
                 },
                 links: [
+                  { type: "drive", label: "PDF · Lec 1", url: "https://drive.google.com/file/d/15E8atNhm1O1CzuNQqxVdTL8gLjXRLaNc/view" },
                   { type: "drive", label: "Drive · Intro to Tree", url: "https://drive.google.com/drive/folders/1YW_EK7ve8uG7Ch-RbyLI6fjOBcINKW08" },
                   { type: "drive", label: "Drive · Heap Sort", url: "https://drive.google.com/drive/folders/1QpXRZD9TQ82I4VnYUWOcYjN4wBvPvaCV" },
                   { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/HqPJF2L5h9U?si=bHLfmKKPS6bUD50i" }
@@ -1034,15 +1071,15 @@
             title: { ar: "محاضرة 2 — Linear Sort", en: "Lecture 2 — Linear Sort" },
             type: "topic",
             items: [
-              { id: "count-sort", name: "Count Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/oLKFjIIM53Y?si=7YIJ5f7eD9SfZRNK" }] },
+              { id: "count-sort", name: "Count Sort", ltr: true, links: [{ type: "drive", label: "PDF · Lec 2", url: "https://drive.google.com/file/d/1eg0kWA9920mnQ4Hp82kx9jWbpXrUgdAe/view" }, { type: "yt", labelKey: "youtube", url: "https://youtu.be/oLKFjIIM53Y?si=7YIJ5f7eD9SfZRNK" }] },
               {
                 id: "bucket-sort",
                 name: "Bucket Sort",
                 ltr: true,
                 note: { ar: "عبد الباري (أفضل مصدر متاح).", en: "Abdul Bari (best available source)." },
-                links: [{ type: "yt", labelKey: "abdulBari", url: "https://youtu.be/_HduCsmQHH8?si=SNsKn4Qg5aErcNoK" }]
+                links: [{ type: "drive", label: "PDF · Lec 2", url: "https://drive.google.com/file/d/1eg0kWA9920mnQ4Hp82kx9jWbpXrUgdAe/view" }, { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/_HduCsmQHH8?si=SNsKn4Qg5aErcNoK" }]
               },
-              { id: "radix-sort", name: "Radix Sort", ltr: true, links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/-X2h5IvOeug?si=UUyVKJX-IyFSn2Fb" }] }
+              { id: "radix-sort", name: "Radix Sort", ltr: true, links: [{ type: "drive", label: "PDF · Lec 2", url: "https://drive.google.com/file/d/1eg0kWA9920mnQ4Hp82kx9jWbpXrUgdAe/view" }, { type: "yt", labelKey: "youtube", url: "https://youtu.be/-X2h5IvOeug?si=UUyVKJX-IyFSn2Fb" }] }
             ]
           },
           {
@@ -1062,19 +1099,19 @@
                 name: "Fibonacci Algorithm + DP Version",
                 ltr: true,
                 note: { ar: "الفيديو للتوضيح — راجع السلايدات بعدها.", en: "Video for intuition — review the slides afterward." },
-                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/e0CAbRVYAWg?si=s-nfAi0E1lV7y68G" }]
+                links: [{ type: "drive", label: "PDF · Lec 3", url: "https://drive.google.com/file/d/1XqJ0Y68zkc0lPRY2NydzP0Z8JD24Csua/view" }, { type: "yt", labelKey: "youtube", url: "https://youtu.be/e0CAbRVYAWg?si=s-nfAi0E1lV7y68G" }]
               },
               {
                 id: "fractional-knapsack",
                 name: "Fractional Knapsack Problem (Greedy)",
                 ltr: true,
-                links: [{ type: "yt", labelKey: "abdulBari", url: "https://youtu.be/oTTzNMHM05I?si=WoqBJXwLb0joOWS-" }]
+                links: [{ type: "drive", label: "PDF · Lec 3", url: "https://drive.google.com/file/d/1XqJ0Y68zkc0lPRY2NydzP0Z8JD24Csua/view" }, { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/oTTzNMHM05I?si=WoqBJXwLb0joOWS-" }]
               },
               {
                 id: "making-change-greedy",
                 name: "Making Change (Greedy)",
                 ltr: true,
-                links: [{ type: "yt", labelKey: "youtube", url: "https://youtu.be/3MbZfuR9r9M?si=bWidZymPJYzAEHam" }]
+                links: [{ type: "drive", label: "PDF · Lec 3", url: "https://drive.google.com/file/d/1XqJ0Y68zkc0lPRY2NydzP0Z8JD24Csua/view" }, { type: "yt", labelKey: "youtube", url: "https://youtu.be/3MbZfuR9r9M?si=bWidZymPJYzAEHam" }]
               }
             ]
           },
@@ -1092,6 +1129,7 @@
                   en: "Abdul Bari explanation + Eng. Abdelrahman quick problem-solving review on Drive."
                 },
                 links: [
+                  { type: "drive", label: "PDF · Lec 4", url: "https://drive.google.com/file/d/1wqlYY5z-bl4_gTZJdJ_lKSj_qnWP8lmM/view" },
                   { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/4ZlRH0eK-qQ?si=mzNF_jaEYCl83DG3" },
                   { type: "drive", label: "Drive · MST Review", url: "https://drive.google.com/drive/folders/1jw4rm2XmcTvp83nbntcq02veLEPx7FI3?usp=sharing" }
                 ]
@@ -1108,7 +1146,7 @@
                 name: "Huffman Coding",
                 ltr: true,
                 note: { ar: "شرح عبد الباري — ارجع للسلايدات بعدها.", en: "Abdul Bari explanation — review the slides afterward." },
-                links: [{ type: "yt", labelKey: "abdulBari", url: "https://youtu.be/co4_ahEDCho?si=FFvb3SRRJRQx6T-4" }]
+                links: [{ type: "drive", label: "PDF · Lec 5", url: "https://drive.google.com/file/d/1czowl7cuhlCkwlBupOk0lUDoH4q13fKG/view" }, { type: "yt", labelKey: "abdulBari", url: "https://youtu.be/co4_ahEDCho?si=FFvb3SRRJRQx6T-4" }]
               }
             ]
           }
